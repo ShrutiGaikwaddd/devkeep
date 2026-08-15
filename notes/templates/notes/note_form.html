@@ -1,0 +1,38 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}{% if object %}Edit Note{% else %}New Note{% endif %} - DevKeep{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="mb-0">{% if object %}Edit Note{% else %}Create New Note{% endif %}</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Title</label>
+                        {{ form.title }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">URL / Link (Optional)</label>
+                        {{ form.url }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Content / Snippet</label>
+                        {{ form.content }}
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'note-list' %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-floppy-disk me-1"></i>Save Note
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

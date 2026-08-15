@@ -1,0 +1,58 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}My Notes - DevKeep{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-bookmark text-primary me-2"></i>My Bookmarks & Notes</h2>
+    <span class="badge bg-secondary fs-6">{{ notes|length }} Total</span>
+</div>
+
+{% if notes %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for note in notes %}
+    <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title text-truncate">{{ note.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted small">
+                    <i class="fa-regular fa-clock me-1"></i>{{ note.created_at|date:"M d, Y" }}
+                </h6>
+                {% if note.content %}
+                <p class="card-text text-secondary mt-2">
+                    {{ note.content|truncatewords:20 }}
+                </p>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center pt-0 pb-3">
+                {% if note.url %}
+                <a href="{{ note.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Visit Link
+                </a>
+                {% else %}
+                <span></span>
+                {% endif %}
+                <div>
+                    <a href="{% url 'note-detail' note.pk %}" class="btn btn-light btn-sm text-secondary" title="View">
+                        <i class="fa-solid fa-eye"></i>
+                    </a>
+                    <a href="{% url 'note-update' note.pk %}" class="btn btn-light btn-sm text-warning" title="Edit">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <a href="{% url 'note-delete' note.pk %}" class="btn btn-light btn-sm text-danger" title="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fa-regular fa-folder-open display-1 text-muted"></i>
+    <p class="lead mt-3 text-secondary">No notes or bookmarks added yet.</p>
+    <a href="{% url 'note-create' %}" class="btn btn-primary">Create Your First Note</a>
+</div>
+{% endif %}
+{% endblock %}

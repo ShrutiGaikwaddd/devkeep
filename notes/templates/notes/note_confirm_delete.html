@@ -1,0 +1,23 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}Delete Note - DevKeep{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 text-center p-4">
+            <div class="card-body">
+                <i class="fa-solid fa-triangle-exclamation text-danger display-4 mb-3"></i>
+                <h3>Delete Note?</h3>
+                <p class="text-secondary">Are you sure you want to delete "<strong>{{ note.title }}</strong>"? This action cannot be undone.</p>
+                
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <a href="{% url 'note-list' %}" class="btn btn-outline-secondary me-2">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
