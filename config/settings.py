@@ -23,13 +23,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 #SECRET_KEY = 'django-insecure-c31q*nt$2)!a_t+&r*_$ch*$8+s&ulxy3yzwbnu#30j14z+05^'
+# NEW_SECRET_KEY = 'fl1j$*vf$oi3w##jj2f_cxucg24ey=fkpn6j*8=m4r7*wfavzr'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 #DEBUG = True
 
 # Security Settings (Driven by Environment Variables)
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dev-key-change-in-prod')
-DEBUG = os.environ.get('DEBUG', 'False') == 'True
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = ['*']
 
